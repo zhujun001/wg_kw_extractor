@@ -1,0 +1,26 @@
+.hex-grid-editor-wrap {
+  background: #16213e;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow: auto;
+  cursor: grab;
+}
+
+.hex-grid-editor-wrap.dragging,
+.hex-grid-editor-wrap.dragging * {
+  cursor: grabbing !important;
+}
+
+.hex-grid-editor-svg {
+  display: block;
+  max-width: 100%;
+  min-height: 300px;
+}
+
+.hex-grid-editor-empty {
+  padding: 3rem;
+  text-align: center;
+  color: #94a3b8;
+  background: #16213e;
+  border-radius: 8px;
+}

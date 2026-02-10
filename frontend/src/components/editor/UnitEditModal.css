@@ -1,0 +1,73 @@
+.unit-edit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.unit-edit-modal {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  max-width: 420px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.unit-edit-modal h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.unit-edit-modal form label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.unit-edit-modal form input,
+.unit-edit-modal form select,
+.unit-edit-modal form textarea {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.unit-edit-modal form textarea {
+  resize: vertical;
+}
+
+.unit-edit-modal-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.unit-edit-modal-actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.unit-edit-modal-actions button[type="button"] {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.unit-edit-modal-actions button[type="submit"] {
+  background: #0f766e;
+  color: #f0fdfa;
+}

@@ -1,0 +1,82 @@
+{
+  "infantry": {
+    "infantry": 0.7,
+    "mechanized_infantry": 0.5,
+    "tank": 0.3,
+    "special_forces": 0.6,
+    "artillery": 0.8,
+    "drone": 0.4,
+    "air_defense": 0.6,
+    "electronic_warfare": 0.65
+  },
+  "mechanized_infantry": {
+    "infantry": 0.8,
+    "mechanized_infantry": 0.6,
+    "tank": 0.45,
+    "special_forces": 0.7,
+    "artillery": 0.75,
+    "drone": 0.45,
+    "air_defense": 0.65,
+    "electronic_warfare": 0.7
+  },
+  "tank": {
+    "infantry": 0.9,
+    "mechanized_infantry": 0.75,
+    "tank": 0.7,
+    "special_forces": 0.8,
+    "artillery": 0.6,
+    "drone": 0.4,
+    "air_defense": 0.55,
+    "electronic_warfare": 0.65
+  },
+  "special_forces": {
+    "infantry": 0.8,
+    "mechanized_infantry": 0.6,
+    "tank": 0.35,
+    "special_forces": 0.7,
+    "artillery": 0.85,
+    "drone": 0.45,
+    "air_defense": 0.65,
+    "electronic_warfare": 0.75
+  },
+  "artillery": {
+    "infantry": 0.95,
+    "mechanized_infantry": 0.8,
+    "tank": 0.5,
+    "special_forces": 0.9,
+    "artillery": 0.6,
+    "drone": 0.25,
+    "air_defense": 0.5,
+    "electronic_warfare": 0.55
+  },
+  "drone": {
+    "infantry": 0.9,
+    "mechanized_infantry": 0.75,
+    "tank": 0.55,
+    "special_forces": 0.85,
+    "artillery": 0.9,
+    "drone": 0.3,
+    "air_defense": 0.35,
+    "electronic_warfare": 0.4
+  },
+  "air_defense": {
+    "infantry": 0.4,
+    "mechanized_infantry": 0.45,
+    "tank": 0.5,
+    "special_forces": 0.45,
+    "artillery": 0.4,
+    "drone": 0.95,
+    "air_defense": 0.6,
+    "electronic_warfare": 0.5
+  },
+  "electronic_warfare": {
+    "infantry": 0.55,
+    "mechanized_infantry": 0.55,
+    "tank": 0.4,
+    "special_forces": 0.5,
+    "artillery": 0.7,
+    "drone": 0.65,
+    "air_defense": 0.45,
+    "electronic_warfare": 0.6
+  }
+}

@@ -1,0 +1,60 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 地图格悬浮 tooltip */
+.hex-grid-wrap {
+  position: relative;
+}
+
+.hex-cell-tooltip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: #16213e;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  max-width: 220px;
+}
+
+.hex-cell-tooltip-title {
+  font-weight: 600;
+  color: #94a3b8;
+  margin-bottom: 0.5rem;
+}
+
+.hex-cell-tooltip dl {
+  margin: 0;
+}
+
+.hex-cell-tooltip dl > div {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.hex-cell-tooltip dt {
+  margin: 0;
+  min-width: 4em;
+  color: #94a3b8;
+}
+
+.hex-cell-tooltip dd {
+  margin: 0;
+  flex: 1;
+}

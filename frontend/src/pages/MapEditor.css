@@ -1,0 +1,122 @@
+.map-editor {
+  min-height: 100vh;
+  padding: 1rem;
+  background: #0f172a;
+}
+
+.map-editor header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.map-editor-header-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.map-editor header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #e2e8f0;
+}
+
+.map-editor-header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.map-editor-header-actions button {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.map-editor-header-actions button:hover:not(:disabled) {
+  background: #334155;
+  border-color: #4ecdc4;
+  color: #4ecdc4;
+}
+
+.map-editor-header-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.map-editor header a {
+  color: #4ecdc4;
+  text-decoration: none;
+}
+
+.map-editor header a:hover {
+  text-decoration: underline;
+}
+
+.map-editor-main {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.map-editor-panel-wrap {
+  flex-shrink: 0;
+}
+
+.map-editor-resize-handle {
+  width: 6px;
+  flex-shrink: 0;
+  background: #334155;
+  cursor: col-resize;
+  transition: background 0.15s;
+}
+
+.map-editor-resize-handle:hover,
+.map-editor-resize-handle.active {
+  background: #4ecdc4;
+}
+
+.map-editor-grid-wrap {
+  flex: 1;
+  min-width: 300px;
+  padding-left: 1rem;
+}
+
+.map-editor-terrain-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  padding: 0.4rem 0;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.terrain-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.terrain-legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.terrain-legend-name {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.map-editor-error {
+  color: #e94560;
+  margin-top: 1rem;
+}

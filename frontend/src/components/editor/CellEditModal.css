@@ -1,0 +1,127 @@
+.cell-edit-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.cell-edit-modal {
+  background: #1a1a2e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  max-width: 420px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.cell-edit-modal h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.cell-edit-modal h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.cell-edit-modal label {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.cell-edit-modal .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cell-edit-modal input[type="checkbox"] {
+  width: auto;
+}
+
+.cell-edit-modal input,
+.cell-edit-modal select,
+.cell-edit-modal textarea {
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  margin-top: 0.25rem;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+}
+
+.cell-edit-modal textarea {
+  resize: vertical;
+}
+
+.cell-edit-hint {
+  color: #d32f2f;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+
+.cell-edit-units {
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 0.5rem 0;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 0.5rem;
+}
+
+.cell-edit-unit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.cell-edit-unit-item:last-child {
+  border-bottom: none;
+}
+
+.cell-edit-unit-item button {
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.cell-edit-modal-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.cell-edit-modal-actions button {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.cell-edit-modal-actions button:first-child {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.cell-edit-modal-actions button:last-child {
+  background: #0f766e;
+  color: #f0fdfa;
+}

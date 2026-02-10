@@ -1,0 +1,599 @@
+.player {
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.player .victory-banner {
+  background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+  color: #f0fdfa;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.4);
+}
+
+.player .victory-banner .victory-text {
+  display: block;
+}
+
+.player-loading {
+  text-align: center;
+  padding: 4rem;
+}
+
+.player header {
+  margin-bottom: 1rem;
+}
+
+.player header h1 {
+  margin: 0 0 0.5rem;
+}
+
+.player .status {
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.player-main {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.player .grid-wrap {
+  flex: 1;
+  min-width: 300px;
+  background: #16213e;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.player .terrain-legend {
+  flex-shrink: 0;
+  background: #1a1a2e;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+.player .terrain-legend-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.player .terrain-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.player .terrain-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.player .terrain-legend-color {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #334155;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.player .terrain-legend-label {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.player .hex-grid-empty {
+  color: #94a3b8;
+  padding: 2rem;
+}
+
+.player .sidebar-wrap {
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+}
+
+.player .sidebar-resize-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 10;
+}
+
+.player .sidebar-resize-handle:hover,
+.player .sidebar-resize-handle.resizing {
+  background: rgba(78, 205, 196, 0.3);
+  user-select: none;
+}
+
+.player.resizing * {
+  user-select: none;
+}
+
+.player aside {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.player aside .panel {
+  margin-bottom: 1rem;
+}
+
+.player aside .end-round-panel {
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.player .panel {
+  background: #16213e;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.player .panel h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.player .unit-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.player .unit-list-panel.collapsed .unit-list-header {
+  margin-bottom: 0;
+}
+
+.player .unit-list-tabs {
+  display: flex;
+  gap: 0;
+  flex: 1;
+}
+
+/* 提高特异性，避免被 .panel button 覆盖，与裁判界面收起按钮颜色一致 */
+.player .unit-list-panel .unit-list-toggle {
+  flex-shrink: 0;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.75rem;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  color: #64748b;
+  cursor: pointer;
+  margin-top: 0;
+}
+
+.player .unit-list-panel .unit-list-toggle:hover {
+  color: #4ecdc4;
+  border-color: #4ecdc4;
+}
+
+/* 提高特异性，避免被 .panel button 覆盖，确保 Tab 高亮正确 */
+.player .unit-list-panel .unit-list-tabs button {
+  flex: 1;
+  margin-top: 0;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8rem;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 0;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.player .unit-list-panel .unit-list-tabs button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.player .unit-list-panel .unit-list-tabs button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.player .unit-list-panel .unit-list-tabs button.active {
+  background: #0f3460;
+  color: #4ecdc4;
+  border-color: #4ecdc4;
+}
+
+.player .unit-name-filter {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  color: #e2e8f0;
+}
+
+.player .unit-list-panel .unit-status-filter {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.8rem;
+  background: #0f3460;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.player .unit-table-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.player .unit-table-sortable:hover {
+  color: #4ecdc4;
+}
+
+.player .unit-table-wrap {
+  overflow-x: auto;
+}
+
+.player .unit-list-scroll {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.player .unit-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.player .unit-table th,
+.player .unit-table td {
+  padding: 0.3rem 0.4rem;
+  text-align: left;
+  border-bottom: 1px solid #1e293b;
+}
+
+.player .unit-table th {
+  color: #94a3b8;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.player .unit-table td {
+  color: #e2e8f0;
+}
+
+.player .unit-table tbody tr {
+  cursor: pointer;
+}
+
+.player .unit-table tbody tr:hover,
+.player .unit-table tbody tr.selected {
+  background: #0f3460;
+}
+
+.player .unit-table-cell-warn {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.player .unit-list-empty {
+  padding: 0.75rem;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.player .order-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+}
+
+.player .order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.player .order-item:last-child {
+  border-bottom: none;
+}
+
+.player .order-remove-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #334155;
+  color: #94a3b8;
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.player .order-remove-btn:hover {
+  background: #e94560;
+  color: #fff;
+}
+
+.player .order-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.player .order-buttons button {
+  padding: 0.25rem 0.5rem;
+  background: #0f3460;
+  color: #eee;
+  border: 1px solid #1a1a2e;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+.player .order-buttons button:hover {
+  background: #1a1a2e;
+}
+
+.player .order-buttons button.active {
+  background: #e94560;
+  color: #fff;
+}
+
+.player .hint {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin: 0.5rem 0 0;
+}
+
+.player .hint.highlight {
+  color: #4ade80;
+  font-size: 0.85rem;
+  padding: 0.5rem;
+  background: rgba(74, 222, 128, 0.1);
+  border-radius: 6px;
+  margin: 0;
+}
+
+.player .march-route-path {
+  font-size: 0.8rem;
+  color: #4ade80;
+  margin: 0.5rem 0;
+  word-break: break-all;
+}
+
+.player .march-route-actions {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.5rem;
+}
+
+.player .march-route-actions button {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+.player .march-route-actions button.secondary {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+.player .march-route-actions button.secondary:hover {
+  background: #475569;
+}
+
+.player .panel button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.player .panel button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.player .error {
+  color: #f87171;
+  margin-top: 1rem;
+}
+
+.player .back {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #4ecdc4;
+}
+
+/* 详情面板 */
+.player .detail-panel {
+  background: #16213e;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.player .detail-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.player .detail-panel-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.player .detail-panel-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  line-height: 1;
+}
+
+.player .detail-panel-close:hover {
+  color: #fff;
+}
+
+.player .detail-panel-body {
+  margin: 0;
+}
+
+.player .detail-panel-body>div {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.player .detail-panel-body dt {
+  margin: 0;
+  min-width: 4.5em;
+  color: #94a3b8;
+}
+
+.player .detail-panel-body dd {
+  margin: 0;
+  flex: 1;
+}
+
+.player .detail-panel-body .muted {
+  color: #64748b;
+}
+
+.player .cell-detail-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.player .cell-units-section h4,
+.player .cell-detail-section h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.player .cell-units-section {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.player .cell-detail-panel .unit-list-header-no-toggle {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.player .cell-detail-panel .unit-list-tabs {
+  display: flex;
+  gap: 0;
+  flex: 1;
+}
+
+.player .cell-detail-panel .unit-list-tabs button {
+  flex: 1;
+  margin-top: 0;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.8rem;
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 0;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.player .cell-detail-panel .unit-list-tabs button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.player .cell-detail-panel .unit-list-tabs button:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.player .cell-detail-panel .unit-list-tabs button.active {
+  background: #0f3460;
+  color: #4ecdc4;
+  border-color: #4ecdc4;
+}
+
+.player .cell-detail-panel .unit-list-scroll {
+  max-height: 180px;
+}
+
+.player .cell-units-section:last-of-type {
+  border-bottom: none;
+}
+
+.player .cell-detail-section {
+  margin: 0;
+}
+
+.player .cell-detail-section>div {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.player .cell-detail-section dt {
+  margin: 0;
+  min-width: 4.5em;
+  color: #94a3b8;
+}
+
+.player .cell-detail-section dd {
+  margin: 0;
+  flex: 1;
+}
+
+.player .cell-units-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.player .cell-units-list li {
+  padding: 0.25rem 0;
+}
+
+.player .cell-units-list li.clickable {
+  cursor: pointer;
+}
+
+.player .cell-units-list li.clickable:hover {
+  color: #4ecdc4;
+}
