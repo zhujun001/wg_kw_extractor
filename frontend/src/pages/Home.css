@@ -1,0 +1,328 @@
+.home {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.home .home-header {
+  margin-bottom: 1rem;
+}
+
+.home .home-header h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.home .battlefield-library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.home .battlefield-library-header h2 {
+  margin: 0;
+}
+
+.home .btn-new-battlefield {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.home .battlefield-library-search {
+  margin-bottom: 1rem;
+}
+
+.home .battlefield-library-search input {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.4rem 0.6rem;
+  background: #0f3460;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.home .battlefield-table .col-size {
+  width: 80px;
+  color: #cbd5e1;
+}
+
+.home .battlefield-table .col-created {
+  width: 110px;
+  color: #cbd5e1;
+}
+
+.home h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.home .home-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.home .home-tab {
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  color: #94a3b8;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.home .home-tab:hover {
+  color: #cbd5e1;
+}
+
+.home .home-tab.active {
+  color: #4ecdc4;
+  border-bottom-color: #4ecdc4;
+}
+
+.home .home-tab-panel {
+  margin-top: 0;
+}
+
+.home .home-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1a1a2e;
+}
+
+.home .home-pagination .page-info {
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.home .home-pagination button {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.home .card {
+  background: #16213e;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.home .card h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.home .mode-row {
+  margin-bottom: 0.5rem;
+}
+
+.home .mode-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home select {
+  padding: 0.25rem 0.5rem;
+  background: #0f3460;
+  color: #eee;
+  border: 1px solid #1a1a2e;
+  border-radius: 4px;
+}
+
+.home button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.home button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.home .btn-start {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.home .file-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.home .file-input-hidden {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.home .file-input-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.75rem;
+  background: #e94560;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.home .file-input-label:hover {
+  opacity: 0.9;
+}
+
+.home .file-input-hint {
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.home .file-input-hint.loaded {
+  color: #4ade80;
+}
+
+.home .ok {
+  color: #4ade80;
+}
+
+.home .error {
+  color: #f87171;
+  margin-top: 0.5rem;
+}
+
+.home .links {
+  margin-top: 1rem;
+}
+
+.home .links-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.home .links a {
+  color: #4ecdc4;
+}
+
+.home .hint {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.home .saved-games-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.home .saved-games-table th,
+.home .saved-games-table td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #1a1a2e;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.home .saved-games-table th {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.home .saved-games-table .col-name {
+  width: 40%;
+  min-width: 120px;
+  max-width: 280px;
+}
+
+.home .saved-games-table .col-round {
+  width: 80px;
+  color: #cbd5e1;
+}
+
+.home .saved-games-table .col-mode {
+  width: 100px;
+  color: #cbd5e1;
+}
+
+.home .saved-games-table .col-actions {
+  width: 160px;
+}
+
+.home .saved-games-table .game-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e2e8f0;
+  cursor: default;
+}
+
+.home .saved-games-table .col-actions button {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  margin-right: 0.25rem;
+}
+
+.home .links-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.home .battlefield-source-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home .saved-battlefields-wrap label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  color: #94a3b8;
+}
+
+.home .saved-battlefields-wrap select {
+  min-width: 200px;
+}
+
+.home .btn-open-editor {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #0f766e;
+  color: #f0fdfa;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.home .btn-open-editor:hover {
+  background: #134e4a;
+}

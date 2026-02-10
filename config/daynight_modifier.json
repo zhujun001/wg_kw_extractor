@@ -1,0 +1,12 @@
+{
+  "day": {
+    "attack": 1.0,
+    "defense": 1.0,
+    "march_speed": 1.0
+  },
+  "night": {
+    "attack": 0.9,
+    "defense": 1.0,
+    "march_speed": 0.85
+  }
+}

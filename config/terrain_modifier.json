@@ -1,0 +1,9 @@
+{
+  "plain": 1.0,
+  "hill": 0.9,
+  "mountain": 0.7,
+  "highland": 0.75,
+  "river": 0.95,
+  "jungle": 0.65,
+  "forest": 0.65
+}

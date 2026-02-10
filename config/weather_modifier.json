@@ -1,0 +1,47 @@
+{
+  "clear": {
+    "attack": 1.0,
+    "defense": 1.0,
+    "march_speed": 1.0
+  },
+  "cloudy": {
+    "attack": 0.98,
+    "defense": 1.0,
+    "march_speed": 0.95
+  },
+  "overcast": {
+    "attack": 0.95,
+    "defense": 1.0,
+    "march_speed": 0.9
+  },
+  "fog": {
+    "attack": 0.85,
+    "defense": 1.0,
+    "march_speed": 0.7
+  },
+  "light_rain": {
+    "attack": 0.9,
+    "defense": 1.0,
+    "march_speed": 0.75
+  },
+  "heavy_rain": {
+    "attack": 0.85,
+    "defense": 0.98,
+    "march_speed": 0.6
+  },
+  "light_snow": {
+    "attack": 0.88,
+    "defense": 1.0,
+    "march_speed": 0.65
+  },
+  "heavy_snow": {
+    "attack": 0.82,
+    "defense": 0.98,
+    "march_speed": 0.5
+  },
+  "freezing": {
+    "attack": 0.8,
+    "defense": 0.95,
+    "march_speed": 0.4
+  }
+}
