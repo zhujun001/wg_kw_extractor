@@ -4,6 +4,8 @@
 """
 
 import json
+import os
+from pathlib import Path
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
@@ -13,6 +15,11 @@ from django.core.serializers.json import DjangoJSONEncoder
 from wargame.session import export_battlefield_state
 from wargame.commands import _get_adjacent_cell_ids
 from agents.wargame_orchestrator import WargameOrchestrator
+from agents.content_extraction_agent import (
+    extract_content,
+    load_text_from_content_json,
+    persist_graph_for_content_file,
+)
 from . import store
 create_game = store.create_game
 delete_battlefield_map = store.delete_battlefield_map
@@ -437,3 +444,80 @@ def api_delete_battlefield(request):
     if not ok:
         return JsonResponse({"error": "删除失败"}, status=500)
     return JsonResponse({"success": True})
+
+
+@csrf_exempt
+@require_http_methods(["POST"])
+def api_extract_content(request):
+    """
+    内容抽取接口
+
+    Body（两种调用方式二选一）:
+    1) 直接传文本：
+    {
+      "text": "...",
+      "model_id": "qwen-plus",          # 可选
+      "session_id": "custom-session"    # 可选
+    }
+    2) 从 content 目录读取 JSON 文案：
+    {
+      "content_file": "1.json",         # 必填，位于 <project_root>/content
+      "article_index": 0,               # 可选，默认 0
+      "text_field": "raw_text",         # 可选，默认 raw_text
+      "model_id": "qwen-plus",          # 可选
+      "session_id": "custom-session"    # 可选
+    }
+    """
+    try:
+        body = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "无效的 JSON"}, status=400)
+
+    text = str(body.get("text", "")).strip()
+    if not text:
+        content_file = str(body.get("content_file", "")).strip()
+        if not content_file:
+            return JsonResponse({"error": "缺少 text 或 content_file"}, status=400)
+        article_index = body.get("article_index", 0)
+        text_field = str(body.get("text_field", "raw_text")).strip() or "raw_text"
+        try:
+            article_index = int(article_index)
+        except (TypeError, ValueError):
+            return JsonResponse({"error": "article_index 必须为整数"}, status=400)
+
+        try:
+            text = load_text_from_content_json(
+                content_file=content_file,
+                article_index=article_index,
+                text_field=text_field,
+            )
+        except Exception as e:
+            return JsonResponse({"error": f"读取 content JSON 失败: {e}"}, status=400)
+
+    default_model = os.environ.get("MODEL", "deepseek-chat")
+    model_id = str(body.get("model_id", default_model)).strip() or default_model
+    session_id = body.get("session_id")
+    if session_id is not None:
+        session_id = str(session_id).strip() or None
+
+    try:
+        result = extract_content(text=text, model_id=model_id, session_id=session_id)
+
+        # 使用 content_file 输入时，按“每个 JSON 文件一张图谱”持久化存储
+        if body.get("content_file"):
+            content_file = str(body.get("content_file", "")).strip()
+            article_index = int(body.get("article_index", 0))
+            text_field = str(body.get("text_field", "raw_text")).strip() or "raw_text"
+            graph_path = persist_graph_for_content_file(
+                extraction_result=result,
+                content_file=content_file,
+                article_index=article_index,
+                text_field=text_field,
+                synonym_config_path=str(Path(__file__).resolve().parent.parent.parent / "config" / "entity_synonyms.json"),
+            )
+            result["graph_path"] = graph_path
+            result["graph_id"] = Path(content_file).stem
+
+        return JsonResponse(result, encoder=SetSafeJSONEncoder)
+    except Exception as e:
+        return JsonResponse({"error": f"内容抽取失败: {e}"}, status=500)

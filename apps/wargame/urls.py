@@ -20,4 +20,5 @@ urlpatterns = [
     path("api/<str:game_id>/run_ai_red/", views.api_run_ai_red),
     path("api/<str:game_id>/run_ai_blue/", views.api_run_ai_blue),
     path("api/<str:game_id>/resolve_round/", views.api_resolve_round),
+    path("api/content/extract/", views.api_extract_content),
 ]

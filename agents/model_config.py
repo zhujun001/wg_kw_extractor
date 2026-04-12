@@ -10,7 +10,7 @@ from agno.models.openai import OpenAILike
 
 
 def create_model(
-    model_id: str = "deepseek-chat",
+    model_id: Optional[str] = None,
     api_key: Optional[str] = None,
     base_url: Optional[str] = None,
 ) -> OpenAILike:
@@ -29,10 +29,11 @@ def create_model(
     Returns:
         配置好的 OpenAILike 实例
     """
+    model = model_id if model_id is not None else os.environ.get("MODEL", "")
     key = api_key if api_key is not None else os.environ.get("OPENAI_API_KEY", "")
     url = base_url if base_url is not None else os.environ.get("OPENAI_BASE_URL")
     
-    kwargs = {"id": model_id}
+    kwargs = {"id": model}
     if key:
         kwargs["api_key"] = key
     if url:

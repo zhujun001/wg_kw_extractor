@@ -16,6 +16,12 @@ from .referee_agent import create_referee_agent
 from .red_staff_agent import create_red_staff_agent
 from .blue_staff_agent import create_blue_staff_agent
 from .wargame_orchestrator import WargameOrchestrator
+from .content_extraction_agent import (
+    create_content_extraction_agent,
+    extract_content,
+    persist_graph_for_content_file,
+    relations_to_triples,
+)
 
 __all__ = [
     "RefereeToolkit",
@@ -23,5 +29,9 @@ __all__ = [
     "create_referee_agent",
     "create_red_staff_agent",
     "create_blue_staff_agent",
+    "create_content_extraction_agent",
+    "extract_content",
+    "persist_graph_for_content_file",
+    "relations_to_triples",
     "WargameOrchestrator",
 ]
